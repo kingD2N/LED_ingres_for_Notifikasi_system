@@ -51,6 +51,10 @@ INGRES_PARTS_APP := $(INGRES_ADDONS_PARTS)
 INGRES_PARTS_PERF := $(INGRES_ADDONS_PERF)
 ifneq ($(wildcard packages/apps/IngresParts/ingres_parts.mk),)
 $(call inherit-product, packages/apps/IngresParts/ingres_parts.mk)
+# Daftar izin privileged (system_ext): wajib di ROM dengan ro.control_privapp_permissions=enforce
+# (LineageOS, AxionOS, RROS, ...). Tanpa ini system_server berhenti saat boot = bootloop.
+PRODUCT_COPY_FILES += \
+    $(INGRES_ADDONS_PATH)/permissions/privapp-permissions-ingres-parts.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-ingres-parts.xml
 else
 $(warning ingres addons: packages/apps/IngresParts tidak ada (tambahkan kingD2N/Ingres_Parts ke local manifest), Ingres Parts dan CPU/GPU per Aplikasi dilewati)
 endif

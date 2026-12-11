@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 kingD2N
+    SPDX-License-Identifier: Apache-2.0
+
+    Daftar izin privileged untuk Ingres Parts dan CPU/GPU per Aplikasi (priv-app di system_ext).
+    ROM dengan ro.control_privapp_permissions=enforce (LineageOS, AxionOS, RROS, ...) membuat
+    system_server berhenti saat boot (bootloop) kalau izin privileged dipakai tanpa daftar ini.
+    EvoX memakai mode "log", jadi tetap booting walau daftar ini tidak ada.
+    Izin non-privileged ikut ditulis supaya tetap aman bila level izinnya berubah di Android baru.
+-->
+<permissions>
+    <privapp-permissions package="org.ingres.parts">
+        <permission name="android.permission.BATTERY_STATS" />
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+        <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS" />
+        <permission name="android.permission.CONTROL_DISPLAY_COLOR_TRANSFORMS" />
+        <permission name="android.permission.DEVICE_POWER" />
+        <permission name="android.permission.FORCE_STOP_PACKAGES" />
+        <permission name="android.permission.GRANT_RUNTIME_PERMISSIONS" />
+        <permission name="android.permission.MANAGE_ACTIVITY_TASKS" />
+        <permission name="android.permission.READ_LOGS" />
+        <permission name="android.permission.REAL_GET_TASKS" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+    </privapp-permissions>
+
+    <privapp-permissions package="org.ingres.perf">
+        <permission name="android.permission.MANAGE_ACTIVITY_TASKS" />
+    </privapp-permissions>
+</permissions>
