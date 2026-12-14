@@ -22,6 +22,7 @@
         <permission name="android.permission.READ_LOGS" />
         <permission name="android.permission.REAL_GET_TASKS" />
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <permission name="android.permission.STATUS_BAR" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
     </privapp-permissions>
 
