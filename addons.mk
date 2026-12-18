@@ -55,6 +55,20 @@ $(call inherit-product, packages/apps/IngresParts/ingres_parts.mk)
 # (LineageOS, AxionOS, RROS, ...). Tanpa ini system_server berhenti saat boot = bootloop.
 PRODUCT_COPY_FILES += \
     $(INGRES_ADDONS_PATH)/permissions/privapp-permissions-ingres-parts.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-ingres-parts.xml
+# Penjaga: izin privileged baru di manifest Ingres Parts/Perf yang lupa ditulis di daftar di atas
+# menghentikan build sekarang juga (bukan ROM yang bootloop). Level izin dibaca dari framework ROM ini.
+INGRES_PRIVAPP_MANIFESTS := \
+    $(if $(filter true,$(INGRES_PARTS_APP)),$(wildcard packages/apps/IngresParts/parts/app/AndroidManifest.xml)) \
+    $(if $(filter true,$(INGRES_PARTS_PERF)),$(wildcard packages/apps/IngresParts/perf/app/AndroidManifest.xml))
+ifneq ($(strip $(INGRES_PRIVAPP_MANIFESTS)),)
+INGRES_PRIVAPP_KURANG := $(shell python3 $(INGRES_ADDONS_PATH)/permissions/cek_privapp.py \
+    frameworks/base/core/res/AndroidManifest.xml \
+    $(INGRES_ADDONS_PATH)/permissions/privapp-permissions-ingres-parts.xml \
+    $(INGRES_PRIVAPP_MANIFESTS) 2>/dev/null)
+ifneq ($(strip $(INGRES_PRIVAPP_KURANG)),)
+$(error ingres addons: izin privileged belum ada di permissions/privapp-permissions-ingres-parts.xml: $(INGRES_PRIVAPP_KURANG) -- tanpa ini ROM bootloop (ro.control_privapp_permissions=enforce). Tambahkan izinnya ke daftar itu)
+endif
+endif
 else
 $(warning ingres addons: packages/apps/IngresParts tidak ada (tambahkan kingD2N/Ingres_Parts ke local manifest), Ingres Parts dan CPU/GPU per Aplikasi dilewati)
 endif
