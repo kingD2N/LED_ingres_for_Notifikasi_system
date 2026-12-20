@@ -13,14 +13,17 @@
     <privapp-permissions package="org.ingres.parts">
         <permission name="android.permission.BATTERY_STATS" />
         <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+        <permission name="android.permission.CLEAR_APP_USER_DATA" />
         <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS" />
         <permission name="android.permission.CONTROL_DISPLAY_COLOR_TRANSFORMS" />
         <permission name="android.permission.DEVICE_POWER" />
         <permission name="android.permission.FORCE_STOP_PACKAGES" />
         <permission name="android.permission.GRANT_RUNTIME_PERMISSIONS" />
+        <permission name="android.permission.INTERNAL_DELETE_CACHE_FILES" />
         <permission name="android.permission.INTERNAL_SYSTEM_WINDOW" />
         <permission name="android.permission.MANAGE_ACTIVITY_TASKS" />
         <permission name="android.permission.MANAGE_GAME_MODE" />
+        <permission name="android.permission.PACKAGE_USAGE_STATS" />
         <permission name="android.permission.READ_LOGS" />
         <permission name="android.permission.REAL_GET_TASKS" />
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
