@@ -29,6 +29,7 @@
         <permission name="android.permission.SET_ACTIVITY_WATCHER" />
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         <permission name="android.permission.STATUS_BAR" />
+        <permission name="android.permission.STATUS_BAR_SERVICE" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
     </privapp-permissions>
 
