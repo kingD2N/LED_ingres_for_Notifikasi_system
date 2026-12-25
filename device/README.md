@@ -5,9 +5,8 @@ Native init service (bukan Magisk module) untuk kontrol LED notifikasi
 ROM build (AxionOS / LineageOS 23.2 based).
 
 Sudah dikonfirmasi bekerja penuh sebagai Magisk module di device asli
-sebelum dikonversi ke bentuk ini - lihat riwayat pengembangan & seluruh
-proses debug di percakapan Claude terkait (mapping effect index, task0,
-dsb tercatat sebagai komentar langsung di `ledcontrol.sh`).
+sebelum dikonversi ke bentuk ini. Hasil debug-nya (mapping effect index,
+task0, dsb) tercatat sebagai komentar langsung di `ledcontrol.sh`.
 
 ## State yang ditangani
 
