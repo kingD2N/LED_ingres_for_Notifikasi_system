@@ -11,6 +11,7 @@
 -->
 <permissions>
     <privapp-permissions package="org.ingres.parts">
+        <permission name="android.permission.ACCESS_NOTIFICATIONS" />
         <permission name="android.permission.BATTERY_STATS" />
         <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
         <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
