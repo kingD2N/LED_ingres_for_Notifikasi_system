@@ -45,6 +45,13 @@
             </intent-filter>
         </service>
 
+        <!-- Cadangkan/pulihkan setelan dari Ingres Parts. Izin signature: hanya aplikasi sistem. -->
+        <provider
+            android:name=".BackupProvider"
+            android:authorities="org.lineageos.leds.backup"
+            android:exported="true"
+            android:permission="android.permission.STATUS_BAR_SERVICE" />
+
         <receiver
             android:name=".receiver.BootCompletedReceiver"
             android:exported="false">

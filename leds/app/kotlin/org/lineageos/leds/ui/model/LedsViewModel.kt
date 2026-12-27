@@ -44,7 +44,7 @@ class LedsViewModel : ViewModel() {
                                     Color(
                                         color.red,
                                         color.green,
-                                        color.green,
+                                        color.blue,
                                         1f
                                     )
                                 }.toArgb()

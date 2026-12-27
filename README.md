@@ -39,6 +39,7 @@ Matikan satu paket: `INGRES_ADDONS_GAMEKEYS / _LEDS / _DOLBY / _JAMESDSP / _MIUI
   baterai penuh = efek 15, charging = hijau, baterai lemah (≤15%) = efek 8,
   notifikasi saat layar mati = efek 2. Bisa dimatikan dari app Leds ("Lampu status").
   Efek pilihan di app dipasang lagi setelah lampu status selesai.
+- `BackupProvider` (izin signature `STATUS_BAR_SERVICE`): dipakai Ingres Parts → Alat → Cadangkan/Pulihkan setelan.
 
 ## Ingres Parts dan CPU/GPU per Aplikasi
 
